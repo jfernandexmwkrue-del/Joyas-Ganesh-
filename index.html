@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyas Ganesh | Ropa, joyas y accesorios</title>
+<meta name="description" content="Joyas Ganesh - Ropa, joyas y accesorios. Piezas elegidas con cariño. Consulta directo por WhatsApp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --indigo: #2B4C7E;
+    --indigo-deep: #16294a;
+    --lavender: #7A81B8;
+    --ocean: #4682B4;
+    --sky: #71B2DF;
+    --bg: #F4F8FB;
+    --paper: #FBFCFE;
+    --sale: #e63946;
+    --whatsapp: #25d366;
+    --whatsapp-dark: #1ebe5b;
+    --ink: #1f2a44;
+    --ink-soft: #56648a;
+    --font-script: 'Caveat', cursive;
+    --font-sans: 'Poppins', sans-serif;
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --shadow-soft: 0 14px 34px rgba(43, 76, 126, 0.14);
+    --shadow-hover: 0 22px 48px rgba(43, 76, 126, 0.22);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  img{ max-width:100%; display:block; }
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+
+  ::selection{ background: var(--lavender); color:#fff; }
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background: var(--bg); }
+  ::-webkit-scrollbar-thumb{ background: var(--lavender); border-radius: 10px; }
+
+  .container{ width:100%; max-width:1220px; margin:0 auto; padding:0 24px; }
+
+  :focus-visible{ outline: 3px solid var(--sky); outline-offset: 3px; }
+
+  .reveal{
+    opacity:0;
+    transform: translateY(28px);
+    transition: opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .reveal.in-view{ opacity:1; transform: translateY(0); }
+
+  .watercolor-layer{ position:absolute; inset:0; pointer-events:none; z-index:0; }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-bar{
+    background: var(--indigo-deep);
+    color: #cfe0f7;
+    overflow:hidden;
+    white-space:nowrap;
+    font-size: 0.76rem;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    font-weight:500;
+  }
+
+  .marquee-track{ display:inline-flex; animation: marquee 26s linear infinite; padding: 9px 0; }
+  .marquee-track span{ padding: 0 28px; display:inline-flex; align-items:center; gap: 10px; }
+  .marquee-track span::after{ content:"🪷"; font-size: 0.9rem; opacity:0.8; }
+
+  @keyframes marquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    position: sticky; top:0; z-index: 500;
+    background: rgba(251, 252, 254, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(43,76,126,0.08);
+    transition: box-shadow .3s ease;
+  }
+
+  .site-header.scrolled{ box-shadow: 0 8px 24px rgba(43,76,126,0.08); }
+
+  .nav-wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 13px 24px; gap: 16px; max-width:1220px; margin:0 auto;
+  }
+
+  .brand{ display:flex; align-items:center; gap:12px; }
+
+  .brand-logo-wrap{ position:relative; width:52px; height:52px; flex-shrink:0; }
+  .brand-logo-wrap svg{ position:absolute; inset:-6px; animation: spin 24s linear infinite; }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  .brand-logo{
+    width:52px; height:52px; border-radius:50%; object-fit:cover;
+    border: 2px solid var(--paper); box-shadow: 0 4px 14px rgba(43,76,126,0.22);
+    position:relative; z-index:1;
+  }
+
+  .brand-text{ display:flex; flex-direction:column; line-height:1; }
+  .brand-name{ font-family: var(--font-script); font-size: 2.05rem; color: var(--indigo); font-weight:700; letter-spacing: 0.5px; }
+  .brand-name span{ color: var(--lavender); }
+  .brand-sub{ font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ocean); font-weight:500; margin-top:3px; }
+
+  .nav-links{ display:flex; align-items:center; gap: 32px; }
+
+  .nav-links a:not(.btn-insta){
+    font-size: 0.92rem; font-weight:500; color: var(--indigo);
+    position:relative; padding: 4px 2px; transition: color .25s ease;
+  }
+  .nav-links a:not(.btn-insta)::after{
+    content:""; position:absolute; left:0; bottom:-3px; width:0%; height:2px;
+    background: var(--lavender); transition: width .25s ease;
+  }
+  .nav-links a:not(.btn-insta):hover{ color: var(--lavender); }
+  .nav-links a:not(.btn-insta):hover::after{ width:100%; }
+
+  .btn-insta{
+    display:flex; align-items:center; gap:8px;
+    background: linear-gradient(135deg, var(--lavender), var(--ocean));
+    color:#fff !important; padding: 10px 20px; border-radius: 999px;
+    font-weight:600; font-size:0.85rem; box-shadow: 0 6px 16px rgba(122,129,184,0.35);
+    transition: transform .25s ease, box-shadow .25s ease; white-space:nowrap;
+  }
+  .btn-insta:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px rgba(122,129,184,0.45); }
+
+  .menu-toggle{ display:none; width: 44px; height:44px; align-items:center; justify-content:center; border-radius:50%; }
+  .menu-toggle span{ display:block; width:22px; height:2px; background: var(--indigo); position:relative; transition: background .2s ease; }
+  .menu-toggle span::before, .menu-toggle span::after{ content:""; position:absolute; left:0; width:22px; height:2px; background: var(--indigo); transition: transform .25s ease; }
+  .menu-toggle span::before{ top:-7px; }
+  .menu-toggle span::after{ top:7px; }
+  .menu-toggle.active span{ background: transparent; }
+  .menu-toggle.active span::before{ top:0; transform: rotate(45deg); }
+  .menu-toggle.active span::after{ top:0; transform: rotate(-45deg); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative; overflow:hidden; padding: 76px 24px 40px;
+    background: linear-gradient(175deg, #EEF4FB 0%, #F4F8FB 60%, #F1F0FA 100%);
+  }
+
+  .hero-grid{
+    max-width:1220px; margin: 0 auto; display:grid;
+    grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items:center;
+    position:relative; z-index:2;
+  }
+
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size: 0.74rem; letter-spacing: 2.6px; text-transform: uppercase;
+    color: var(--ocean); font-weight:600; margin-bottom: 18px;
+    background: rgba(113,178,223,0.14); padding: 7px 16px 7px 12px; border-radius: 999px;
+  }
+  .hero-eyebrow .dot{ width:7px; height:7px; border-radius:50%; background: var(--sale); display:inline-block; animation: blink 1.8s ease-in-out infinite; }
+  @keyframes blink{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+
+  .hero h1{
+    font-family: var(--font-script); font-size: clamp(3rem, 6vw, 4.6rem);
+    color: var(--indigo); line-height: 1.02; font-weight: 700; margin-bottom: 20px;
+  }
+  .hero h1 em{ font-style: normal; color: var(--lavender); }
+
+  .hero p{ max-width: 440px; color: var(--ink-soft); font-size: 1.04rem; margin-bottom: 34px; }
+
+  .hero-cta-row{ display:flex; align-items:center; gap: 22px; flex-wrap:wrap; }
+
+  .btn-cta{
+    display:inline-flex; align-items:center; gap:10px; background: var(--indigo); color:#fff;
+    padding: 17px 32px; border-radius: 999px; font-weight:600; font-size: 0.98rem;
+    box-shadow: var(--shadow-soft); transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s ease;
+  }
+  .btn-cta:hover{ background: var(--lavender); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .btn-cta svg{ transition: transform .25s ease; }
+  .btn-cta:hover svg{ transform: translateY(3px); }
+
+  .hero-secondary-link{ display:flex; align-items:center; gap:10px; font-size: 0.9rem; font-weight:600; color: var(--indigo); }
+  .hero-secondary-link .icon-circle{
+    width:38px; height:38px; border-radius:50%; background:#fff;
+    display:flex; align-items:center; justify-content:center; box-shadow: var(--shadow-soft); color: var(--whatsapp);
+  }
+  .hero-secondary-link svg{ width:18px; height:18px; }
+
+  .hero-visual{ position:relative; height: 460px; }
+  .hero-visual .lotus-big{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .hero-visual .lotus-big svg{ width: 92%; height:92%; animation: float-slow 7s ease-in-out infinite; }
+
+  @keyframes float-slow{ 0%,100%{ transform: translateY(0) rotate(0deg); } 50%{ transform: translateY(-14px) rotate(2deg); } }
+
+  .price-chip{
+    position:absolute; background: #fff; border-radius: 20px; padding: 14px 18px;
+    box-shadow: var(--shadow-soft); display:flex; align-items:center; gap: 12px;
+    animation: bob 5s ease-in-out infinite;
+  }
+  .price-chip img{ width:52px; height:52px; border-radius:14px; object-fit:cover; }
+  .price-chip .chip-label{ font-size: 0.68rem; text-transform:uppercase; letter-spacing:1px; color: var(--ink-soft); }
+  .price-chip .chip-price{ font-weight:700; color: var(--indigo-deep); font-size: 1.05rem; }
+
+  .chip-1{ top: 6%; left: -2%; animation-delay: 0s; }
+  .chip-2{ bottom: 8%; right: -4%; animation-delay: 1.4s; }
+
+  @keyframes bob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-12px); } }
+
+  /* ---------- FEATURE STRIP ---------- */
+  .feature-strip{ background: var(--paper); border-top: 1px solid rgba(43,76,126,0.08); border-bottom: 1px solid rgba(43,76,126,0.08); padding: 30px 24px; }
+  .feature-row{ max-width: 1220px; margin: 0 auto; display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align:center; }
+  .feature-item{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .feature-item .icon-wrap{
+    width: 46px; height:46px; border-radius:50%;
+    background: linear-gradient(135deg, rgba(113,178,223,0.18), rgba(122,129,184,0.18));
+    display:flex; align-items:center; justify-content:center; color: var(--indigo);
+  }
+  .feature-item .icon-wrap svg{ width:22px; height:22px; }
+  .feature-item strong{ font-size: 0.88rem; color: var(--indigo-deep); font-weight:600; }
+  .feature-item span{ font-size: 0.78rem; color: var(--ink-soft); }
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{ text-align:center; margin-bottom: 54px; position:relative; z-index:1; }
+  .section-eyebrow{ font-size: 0.76rem; letter-spacing: 3px; text-transform: uppercase; color: var(--lavender); font-weight:600; margin-bottom: 10px; }
+  .section-head h2{ font-family: var(--font-script); font-size: clamp(2.5rem, 5vw, 3.6rem); color: var(--indigo); font-weight:700; }
+  .section-head p.lead{ max-width: 480px; margin: 14px auto 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ---------- STORY ---------- */
+  .story{ position:relative; padding: 100px 24px; overflow:hidden; }
+  .story-inner{ max-width: 900px; margin: 0 auto; text-align:center; position:relative; z-index:1; }
+  .mandala-divider{ width: 74px; height:74px; margin: 0 auto 26px; opacity:0.85; }
+  .story h2{ font-family: var(--font-script); font-size: clamp(2.2rem, 4.6vw, 3.2rem); color: var(--indigo); margin-bottom: 22px; }
+  .story p{ color: var(--ink-soft); font-size: 1.02rem; max-width: 620px; margin: 0 auto 14px; }
+  .story-signature{ font-family: var(--font-script); font-size: 1.7rem; color: var(--lavender); margin-top: 24px; }
+
+  /* ---------- PRODUCTS ---------- */
+  .products{ padding: 40px 24px 110px; position:relative; }
+  .product-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 38px; max-width: 940px; margin: 0 auto; }
+
+  .product-card{
+    background: var(--paper); border-radius: var(--radius-lg); overflow:hidden;
+    box-shadow: var(--shadow-soft); position:relative;
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    display:flex; flex-direction:column; border: 1px solid rgba(43,76,126,0.06);
+  }
+  .product-card:hover{ transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+
+  .product-media{ position:relative; aspect-ratio: 4 / 5; overflow:hidden; background: linear-gradient(160deg, #E5EEF7, #F4F8FB); }
+  .product-media img{ width:100%; height:100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .product-card:hover .product-media img{ transform: scale(1.07); }
+  .product-media::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(0deg, rgba(22,41,74,0.32) 0%, transparent 32%);
+    opacity:0; transition: opacity .35s ease;
+  }
+  .product-card:hover .product-media::after{ opacity:1; }
+
+  .ribbon{
+    position:absolute; top: 18px; left: -6px; background: var(--sale); color:#fff;
+    font-size: 0.7rem; font-weight:700; letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 8px 18px 8px 16px; box-shadow: 0 6px 14px rgba(230,57,70,0.4);
+    clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%);
+  }
+
+  .fresh-tag{
+    position:absolute; top: 18px; right: 18px; background: rgba(255,255,255,0.92); color: var(--indigo);
+    font-size: 0.68rem; font-weight:700; letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 7px 13px; border-radius: 999px; box-shadow: 0 6px 14px rgba(43,76,126,0.18);
+  }
+
+  .product-body{ padding: 26px 26px 28px; display:flex; flex-direction:column; flex:1; gap: 6px; }
+  .product-eyebrow{ font-size: 0.68rem; letter-spacing: 1.6px; text-transform:uppercase; color: var(--ocean); font-weight:600; }
+  .product-title{ font-family: var(--font-script); font-size: 1.85rem; color: var(--indigo); font-weight:600; line-height:1; margin-top:2px; }
+  .product-detail{ font-size: 0.88rem; color: var(--ink-soft); margin: 8px 0 14px; display:flex; align-items:center; gap:6px; }
+  .product-detail svg{ width:14px; height:14px; color: var(--lavender); flex-shrink:0; }
+  .price-row{ display:flex; align-items:baseline; gap: 10px; margin-bottom: 18px; }
+  .product-price{ font-size: 1.55rem; font-weight:700; color: var(--indigo-deep); letter-spacing: 0.3px; }
+  .product-price.sale{ color: var(--sale); }
+
+  .btn-whatsapp{
+    margin-top:auto; display:flex; align-items:center; justify-content:center; gap:10px;
+    background: var(--whatsapp); color:#fff; padding: 14px 18px; border-radius: 999px;
+    font-weight:600; font-size: 0.92rem; transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+    box-shadow: 0 10px 20px rgba(37,211,102,0.28);
+  }
+  .btn-whatsapp:hover{ background: var(--whatsapp-dark); transform: translateY(-2px); box-shadow: 0 14px 26px rgba(37,211,102,0.38); }
+  .btn-whatsapp svg{ width:18px; height:18px; flex-shrink:0; }
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    position:relative; margin: 0 auto 90px; max-width: 1172px; border-radius: 32px; padding: 56px 40px;
+    background: linear-gradient(120deg, var(--indigo) 0%, var(--ocean) 55%, var(--lavender) 100%);
+    color:#fff; overflow:hidden; text-align:center;
+  }
+  .cta-banner::before{
+    content:"🪷"; position:absolute; font-size: 220px; opacity: 0.08; top: -50px; right: -30px; transform: rotate(-12deg);
+  }
+  .cta-banner h3{ font-family: var(--font-script); font-size: clamp(2rem, 4.4vw, 2.9rem); margin-bottom: 12px; position:relative; }
+  .cta-banner p{ opacity:0.92; margin-bottom: 26px; font-size: 0.98rem; position:relative; }
+  .cta-banner .btn-cta{ background: #fff; color: var(--indigo); position:relative; }
+  .cta-banner .btn-cta:hover{ background: #eef4fb; transform: translateY(-3px); }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{ background: var(--indigo-deep); color: #dbe4f5; padding: 64px 24px 30px; position:relative; overflow:hidden; }
+  .footer-inner{
+    max-width: 1220px; margin: 0 auto; display:flex; flex-wrap:wrap; justify-content:space-between;
+    gap: 40px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.12); position:relative; z-index:1;
+  }
+  .footer-brand{ display:flex; align-items:center; gap: 14px; max-width: 320px; }
+  .footer-logo{ width: 54px; height:54px; border-radius:50%; object-fit:cover; border: 2px solid var(--sky); }
+  .footer-brand h3{ font-family: var(--font-script); font-size: 1.9rem; color:#fff; }
+  .footer-brand p{ font-size: 0.85rem; color: #a9b8d8; }
+
+  .footer-links{ display:flex; gap: 60px; flex-wrap:wrap; }
+  .footer-col h4{ font-size: 0.76rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--sky); margin-bottom: 16px; font-weight:600; }
+  .footer-col a{ display:flex; align-items:center; gap:8px; font-size: 0.92rem; color: #dbe4f5; margin-bottom: 13px; transition: color .2s ease, transform .2s ease; }
+  .footer-col a:hover{ color: var(--sky); transform: translateX(3px); }
+  .footer-col a svg{ width:16px; height:16px; flex-shrink:0; }
+
+  .footer-bottom{ max-width: 1220px; margin: 24px auto 0; text-align:center; font-size: 0.82rem; color: #93a2c4; position:relative; z-index:1; }
+  .footer-bottom span{ color: var(--sky); }
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .float-whatsapp{
+    position: fixed; bottom: 26px; right: 26px; width: 62px; height: 62px; border-radius: 50%;
+    background: var(--whatsapp); display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 10px 26px rgba(37,211,102,0.45); z-index: 600;
+    animation: pulse 2.6s ease-in-out infinite; transition: transform .25s ease;
+  }
+  .float-whatsapp:hover{ transform: scale(1.08); animation-play-state: paused; }
+  .float-whatsapp svg{ width:30px; height:30px; }
+
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(37,211,102,0.55), 0 10px 26px rgba(37,211,102,0.45); }
+    70%{ box-shadow: 0 0 0 14px rgba(37,211,102,0), 0 10px 26px rgba(37,211,102,0.45); }
+    100%{ box-shadow: 0 0 0 0 rgba(37,211,102,0), 0 10px 26px rgba(37,211,102,0.45); }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns: 1fr; text-align:center; }
+    .hero p{ margin-left:auto; margin-right:auto; }
+    .hero-cta-row{ justify-content:center; }
+    .hero-visual{ height: 340px; margin-top: 20px; }
+    .feature-row{ grid-template-columns: 1fr; gap: 26px; }
+  }
+
+  @media (max-width: 860px){
+    .nav-links{
+      position: fixed; top: 76px; left: 0; right: 0; background: var(--paper);
+      flex-direction:column; align-items:flex-start; gap: 4px; padding: 20px 24px 26px;
+      box-shadow: 0 14px 24px rgba(43,76,126,0.12);
+      transform: translateY(-130%); opacity:0; transition: transform .3s ease, opacity .3s ease; pointer-events:none;
+    }
+    .nav-links.open{ transform: translateY(0); opacity:1; pointer-events:auto; }
+    .nav-links a:not(.btn-insta){ padding: 10px 4px; width:100%; }
+    .nav-links .btn-insta{ margin-top: 8px; }
+    .menu-toggle{ display:flex; }
+  }
+
+  @media (max-width: 600px){
+    .hero{ padding: 56px 20px 30px; }
+    .story{ padding: 74px 20px; }
+    .products{ padding: 20px 20px 80px; }
+    .product-grid{ gap: 26px; }
+    .footer-links{ gap: 34px; }
+    .cta-banner{ margin: 0 16px 70px; padding: 42px 24px; border-radius: 24px; }
+    .price-chip{ padding: 10px 14px; }
+    .chip-1{ left: 0; }
+    .chip-2{ right: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Envíos a todo Chile</span>
+    <span>Nuevos ingresos cada semana</span>
+    <span>Piezas únicas, stock limitado</span>
+    <span>Consulta directa por WhatsApp</span>
+    <span>Envíos a todo Chile</span>
+    <span>Nuevos ingresos cada semana</span>
+    <span>Piezas únicas, stock limitado</span>
+    <span>Consulta directa por WhatsApp</span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a href="#top" class="brand">
+      <div class="brand-logo-wrap">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="27" fill="none" stroke="#7A81B8" stroke-width="1" stroke-dasharray="2 6"/>
+        </svg>
+        <img src="logo.jpg" alt="Logo Joyas Ganesh" class="brand-logo">
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Joyas <span>Ganesh</span></span>
+        <span class="brand-sub">Ropa · Joyas · Accesorios</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#top">Inicio</a>
+      <a href="#historia">Nuestra historia</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://instagram.com/joyas_ganesh" target="_blank" rel="noopener" class="btn-insta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @joyas_ganesh
+      </a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="watercolor-layer" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="wc1"><feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60"/></filter>
+    </defs>
+    <g filter="url(#wc1)" opacity="0.5">
+      <circle cx="130" cy="120" r="220" fill="#71B2DF" opacity="0.35"/>
+      <circle cx="1080" cy="90" r="260" fill="#7A81B8" opacity="0.3"/>
+      <circle cx="980" cy="620" r="230" fill="#4682B4" opacity="0.22"/>
+      <circle cx="90" cy="680" r="190" fill="#71B2DF" opacity="0.28"/>
+    </g>
+  </svg>
+
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow reveal"><span class="dot"></span> Nuevo ingreso disponible</p>
+      <h1 class="reveal">¡Mira lo que<br><em>nos ha llegado</em>!</h1>
+      <p class="reveal">Piezas elegidas con cariño, con un toque místico y fresco para acompañar tu día a día. Cada prenda, una historia distinta.</p>
+      <div class="hero-cta-row reveal">
+        <a href="#catalogo" class="btn-cta">
+          Ver catálogo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <a href="https://wa.me/56991324603" target="_blank" rel="noopener" class="hero-secondary-link">
+          <span class="icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>
+          </span>
+          Escríbenos ahora
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="lotus-big" aria-hidden="true">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="petalGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7A81B8"/>
+              <stop offset="100%" stop-color="#71B2DF"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#petalGrad)" opacity="0.9">
+            <ellipse cx="150" cy="150" rx="26" ry="70" transform="rotate(0 150 150)"/>
+            <ellipse cx="150" cy="150" rx="26" ry="70" transform="rotate(30 150 150)"/>
+            <ellipse cx="150" cy="150" rx="26" ry="70" transform="rotate(60 150 150)"/>
+            <ellipse cx="150" cy="150" rx="26" ry="70" transform="rotate(90 150 150)"/>
+            <ellipse cx="150" cy="150" rx="26" ry="70" transform="rotate(120 150 150)"/>
+            <ellipse cx="150" cy="150" rx="26" ry="70" transform="rotate(150 150 150)"/>
+          </g>
+          <circle cx="150" cy="150" r="22" fill="#2B4C7E"/>
+        </svg>
+      </div>
+
+      <div class="price-chip chip-1">
+        <img src="abrigo.png" alt="">
+        <div>
+          <p class="chip-label">Liquidación</p>
+          <p class="chip-price">$22.000</p>
+        </div>
+      </div>
+
+      <div class="price-chip chip-2">
+        <img src="abrigo-rojo.png" alt="">
+        <div>
+          <p class="chip-label">Nuevo</p>
+          <p class="chip-price">$28.000</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="feature-strip">
+  <div class="feature-row">
+    <div class="feature-item reveal">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 8h-3V6a4 4 0 0 0-8 0v2H6a1 1 0 0 0-1 1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9a1 1 0 0 0-1-1zM11 6a1 1 0 0 1 2 0v2h-2z"/></svg></div>
+      <strong>Piezas seleccionadas</strong>
+      <span>Prendas y accesorios elegidos uno a uno</span>
+    </div>
+    <div class="feature-item reveal">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg></div>
+      <strong>Compra directa</strong>
+      <span>Consulta y coordina todo por WhatsApp</span>
+    </div>
+    <div class="feature-item reveal">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l2-7h14l2 7M3 12v7a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2h10v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-7M3 12h18"/></svg></div>
+      <strong>Envíos a todo Chile</strong>
+      <span>Despacho coordinado según tu ubicación</span>
+    </div>
+  </div>
+</div>
+
+<section class="story" id="historia">
+  <svg class="watercolor-layer" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="wc2"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="50"/></filter>
+    </defs>
+    <g filter="url(#wc2)" opacity="0.4">
+      <circle cx="600" cy="60" r="240" fill="#71B2DF" opacity="0.25"/>
+      <circle cx="150" cy="500" r="200" fill="#7A81B8" opacity="0.2"/>
+      <circle cx="1050" cy="480" r="210" fill="#4682B4" opacity="0.2"/>
+    </g>
+  </svg>
+
+  <div class="story-inner reveal">
+    <svg class="mandala-divider" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="#7A81B8" stroke-width="1.4">
+        <circle cx="50" cy="50" r="46"/>
+        <circle cx="50" cy="50" r="34"/>
+        <circle cx="50" cy="50" r="6" fill="#2B4C7E" stroke="none"/>
+        <g>
+          <path d="M50 4 L50 20"/><path d="M50 96 L50 80"/>
+          <path d="M4 50 L20 50"/><path d="M96 50 L80 50"/>
+          <path d="M17 17 L28 28"/><path d="M83 83 L72 72"/>
+          <path d="M17 83 L28 72"/><path d="M83 17 L72 28"/>
+        </g>
+      </g>
+    </svg>
+    <p class="section-eyebrow">Nuestra historia</p>
+    <h2>Un poco de nosotras</h2>
+    <p>Joyas Ganesh nació como un pequeño rincón para compartir prendas y accesorios con alma: piezas frescas, elegantes y con ese toque místico que nos representa.</p>
+    <p>Cada ingreso es limitado y se elige con cuidado, pensando en que encuentres algo que realmente se sienta tuyo.</p>
+    <p class="story-signature">Con cariño, Ganesh 🪷</p>
+  </div>
+</section>
+
+<section class="products" id="catalogo">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-eyebrow">Catálogo</p>
+      <h2>Disponible Ahora</h2>
+      <p class="lead">Stock limitado — cada prenda es única. Escríbenos y la reservamos para ti.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <img src="abrigo.png" alt="Abrigo Elegante en liquidación">
+          <span class="ribbon">Liquidación</span>
+        </div>
+        <div class="product-body">
+          <span class="product-eyebrow">Abrigos</span>
+          <h3 class="product-title">Abrigo Elegante</h3>
+          <p class="product-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Talla estándar (da hasta L)
+          </p>
+          <div class="price-row">
+            <span class="product-price sale">$22.000</span>
+          </div>
+          <a class="btn-whatsapp"
+             href="https://wa.me/56991324603?text=Hola!%20Me%20interesa%20comprar%20el%20Abrigo%20en%20liquidaci%C3%B3n%20a%20%2422.000"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.26-8.25 2.21 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <img src="abrigo-rojo.png" alt="Abrigo Rojo">
+          <span class="fresh-tag">Recién llegado</span>
+        </div>
+        <div class="product-body">
+          <span class="product-eyebrow">Abrigos</span>
+          <h3 class="product-title">Abrigo Rojo</h3>
+          <p class="product-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Talla estándar
+          </p>
+          <div class="price-row">
+            <span class="product-price">$28.000</span>
+          </div>
+          <a class="btn-whatsapp"
+             href="https://wa.me/56991324603?text=Hola!%20Me%20interesa%20comprar%20el%20Abrigo%20Rojo%20a%20%2428.000"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.26-8.25 2.21 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner reveal">
+  <h3>¿Buscas algo en especial?</h3>
+  <p>Cuéntanos qué necesitas y te ayudamos a encontrarlo entre nuestros próximos ingresos.</p>
+  <a href="https://wa.me/56991324603?text=Hola!%20Estoy%20buscando%20algo%20en%20especial%2C%20%C2%BFme%20pueden%20ayudar%3F" target="_blank" rel="noopener" class="btn-cta">
+    Escríbenos por WhatsApp
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+  </a>
+</div>
+
+<a class="float-whatsapp" href="https://wa.me/56991324603?text=Hola!%20Vengo%20de%20la%20p%C3%A1gina%20de%20Joyas%20Ganesh%20y%20quiero%20hacer%20una%20consulta"
+   target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.26-8.25 2.21 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+</a>
+
+<footer class="site-footer" id="contacto">
+  <svg class="watercolor-layer" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="wc3"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40"/></filter>
+    </defs>
+    <g filter="url(#wc3)" opacity="0.5">
+      <circle cx="120" cy="60" r="180" fill="#4682B4" opacity="0.2"/>
+      <circle cx="1080" cy="340" r="200" fill="#7A81B8" opacity="0.18"/>
+    </g>
+  </svg>
+
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo.jpg" alt="Logo Joyas Ganesh" class="footer-logo">
+      <div>
+        <h3>Joyas Ganesh</h3>
+        <p>Ropa, joyas y accesorios</p>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#top">Inicio</a>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#catalogo">Catálogo</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/56991324603" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>
+          +56 9 9132 4603
+        </a>
+        <a href="https://instagram.com/joyas_ganesh" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @joyas_ganesh
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-bottom">© <span id="year"></span> Joyas Ganesh — Todos los derechos reservados. <span>🪷</span></p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.classList.toggle('active');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  }, { passive:true });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
